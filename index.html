@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS IRONWORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #e8872b;
+      --orange-dark: #d47520;
+      --navy: #1e2d3d;
+      --navy-light: #2a3f54;
+      --white: #ffffff;
+      --gray-light: #f5f5f5;
+      --gray: #888;
+      --text: #333;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 70px;
+      background: var(--navy);
+      transition: box-shadow .3s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.3); }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span {
+      display: block; width: 28px; height: 3px;
+      background: var(--white); margin: 5px 0;
+      transition: .3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Triunghi stânga — banner principal (imagine) */
+    .hero-triangle-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      clip-path: polygon(0 0, 100% 0, 65% 100%, 0 100%);
+      background-size: cover;
+      background-position: center;
+      background-image: url('assets/hero-bg.jpg');
+      z-index: 2;
+    }
+    .hero-triangle-left::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,45,61,.3) 0%, rgba(30,45,61,.1) 100%);
+    }
+
+    /* Triunghi portocaliu — accent geometric */
+    .hero-triangle-orange {
+      position: absolute;
+      top: 0;
+      left: 38%;
+      width: 30%;
+      height: 100%;
+      clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
+      background: var(--orange);
+      z-index: 3;
+      opacity: .92;
+    }
+
+    /* Triunghi mic decorativ */
+    .hero-triangle-accent {
+      position: absolute;
+      bottom: 0;
+      right: 15%;
+      width: 20%;
+      height: 50%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      background: var(--orange-dark);
+      opacity: .15;
+      z-index: 1;
+    }
+
+    /* Zona de conținut dreapta */
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      right: 5%;
+      transform: translateY(-50%);
+      z-index: 10;
+      max-width: 420px;
+      text-align: right;
+    }
+    .hero-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--orange);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3.2rem;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,.75);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+      transition: background .3s;
+    }
+    .hero-btn:hover { background: var(--orange-dark); }
+
+    /* Banda de jos a heroului — company name */
+    .hero-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+    }
+    .hero-bottom-left {
+      background: var(--navy-light);
+      clip-path: polygon(0 0, 95% 0, 100% 100%, 0 100%);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 40px 0 40px;
+      min-width: 300px;
+    }
+    .hero-bottom-left span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: .85rem;
+    }
+    .hero-bottom-right {
+      margin-left: auto;
+      padding-right: 40px;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .hero-bottom-right span {
+      color: rgba(255,255,255,.5);
+      font-size: .8rem;
+      letter-spacing: 1px;
+    }
+
+    /* ─── BANNER ADMIN PANEL (editare triunghiuri) ─── */
+    .banner-admin {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      background: var(--navy);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+      color: var(--white);
+      max-width: 350px;
+    }
+    .banner-admin.active { display: block; }
+    .banner-admin h3 {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+    .banner-admin label {
+      display: block;
+      font-size: .85rem;
+      margin-bottom: 5px;
+      color: var(--orange);
+    }
+    .banner-admin input[type="file"],
+    .banner-admin input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--navy-light);
+      border-radius: 6px;
+      background: var(--navy-light);
+      color: var(--white);
+      font-size: .85rem;
+    }
+    .banner-admin select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      background: var(--navy-light);
+      color: var(--white);
+      border: 1px solid var(--navy-light);
+    }
+    .banner-admin button {
+      padding: 10px 20px;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: .85rem;
+    }
+    .banner-admin button:hover { background: var(--orange-dark); }
+
+    /* ─── SERVICII ─── */
+    .services {
+      padding: 100px 40px;
+      background: var(--gray-light);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--orange);
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--white);
+      font-size: 1.5rem;
+    }
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      color: var(--gray);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    /* ─── ABOUT (cu triunghi decorativ) ─── */
+    .about {
+      position: relative;
+      padding: 100px 40px;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .about-triangle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%);
+      background: var(--orange);
+      opacity: .1;
+    }
+    .about-content {
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+    }
+    .about-content h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .about-content h2 span { color: var(--orange); }
+    .about-content p {
+      color: rgba(255,255,255,.7);
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    /* ─── GALERIE TRIUNGHIURI (bannere) ─── */
+    .gallery {
+      padding: 100px 40px;
+      background: var(--gray-light);
+    }
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .tri-item {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .tri-item:hover { transform: scale(1.03); z-index: 2; }
+    .tri-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tri-item .tri-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 5%, 95% 95%, 5% 95%);
+      background-size: cover;
+      background-position: center;
+      background-color: var(--navy-light);
+    }
+    .tri-item:nth-child(even) .tri-clip {
+      clip-path: polygon(5% 5%, 95% 5%, 50% 95%);
+    }
+    .tri-item .tri-overlay {
+      position: absolute;
+      inset: 0;
+      clip-path: inherit;
+      background: linear-gradient(to bottom, transparent 50%, rgba(30,45,61,.8));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 25%;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .tri-item:hover .tri-overlay { opacity: 1; }
+    .tri-overlay span {
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      padding: 100px 40px;
+      background: var(--white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-info h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .contact-info p {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 15px;
+      border: 2px solid #e0e0e0;
+      font-family: 'Open Sans', sans-serif;
+      font-size: .9rem;
+      transition: border-color .3s;
+      background: var(--gray-light);
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+    .contact-form textarea { height: 130px; resize: vertical; }
+    .contact-form button {
+      padding: 14px 40px;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+      transition: background .3s;
+    }
+    .contact-form button:hover { background: var(--orange-dark); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--navy);
+      padding: 40px;
+      text-align: center;
+    }
+    .footer p {
+      color: rgba(255,255,255,.4);
+      font-size: .85rem;
+    }
+    .footer a { color: var(--orange); text-decoration: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; left: 0; right: 0;
+        background: var(--navy);
+        padding: 20px;
+        gap: 15px;
+      }
+      .nav-toggle { display: block; }
+
+      .hero { min-height: 500px; }
+      .hero-triangle-left { width: 100%; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 80%); }
+      .hero-triangle-orange {
+        left: 0; width: 100%; top: auto; bottom: 0; height: 55%;
+        clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+      }
+      .hero-content {
+        right: auto; left: 50%; transform: translate(-50%, -40%);
+        text-align: center; max-width: 90%; top: 60%;
+      }
+      .hero-title { font-size: 2rem; }
+      .hero-bottom-left { min-width: auto; padding: 0 20px; }
+
+      .tri-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">AWS <span>IRONWORK</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Servicii</a></li>
+    <li><a href="#about">Despre noi</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO cu triunghiuri -->
+<section class="hero" id="hero">
+  <!-- Triunghiul stânga — banner imagine -->
+  <div class="hero-triangle-left" id="triLeft"
+       style="background: linear-gradient(135deg, #3a3a3a 0%, #1a1a1a 60%, #e8872b 100%); background-image: url('assets/hero-bg.jpg'); background-size: cover; background-position: center;">
+  </div>
+
+  <!-- Triunghiul portocaliu central -->
+  <div class="hero-triangle-orange" id="triOrange"></div>
+
+  <!-- Triunghi decorativ -->
+  <div class="hero-triangle-accent"></div>
+
+  <!-- Conținut -->
+  <div class="hero-content">
+    <p class="hero-subtitle">Construcții metalice</p>
+    <h1 class="hero-title">Lucrări de fier<br>la cele mai înalte<br>standarde</h1>
+    <p class="hero-desc">Echipa noastră transformă fierul în structuri solide, durabile și estetic impecabile. De la hale industriale la balustrade și porți.</p>
+    <a href="#contact" class="hero-btn">Cere ofertă</a>
+  </div>
+
+  <!-- Bandă de jos -->
+  <div class="hero-bottom">
+    <div class="hero-bottom-left">
+      <span>AWS IRONWORK</span>
+    </div>
+    <div class="hero-bottom-right">
+      <span>Calitate &bull; Precizie &bull; Rezistență</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICII -->
+<section class="services" id="services">
+  <div class="section-header">
+    <h2>Serviciile noastre</h2>
+    <p>Oferim soluții complete de construcții metalice, de la proiectare la montaj.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">&#9881;</div>
+      <h3>Hale metalice</h3>
+      <p>Proiectare și execuție hale industriale, depozite și spații comerciale cu structură metalică rezistentă.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#9670;</div>
+      <h3>Confecții metalice</h3>
+      <p>Porți, garduri, balustrade, scări, copertine — toate la comandă, cu finisaje superioare.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#9733;</div>
+      <h3>Sudură & montaj</h3>
+      <p>Sudură certificată MIG/MAG/TIG, montaj la fața locului și service pentru structuri existente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESPRE NOI -->
+<section class="about" id="about">
+  <div class="about-triangle"></div>
+  <div class="about-content">
+    <h2>De ce <span>AWS IRONWORK</span>?</h2>
+    <p>Cu experiență de peste 10 ani în domeniul construcțiilor metalice, echipa AWS IRONWORK livrează proiecte la timp, cu materiale certificate și manoperă de cea mai înaltă calitate.</p>
+    <p>Fiecare lucrare este tratată cu aceeași atenție la detaliu, fie că e vorba de o hală industrială de 2000 mp sau de o balustradă decorativă pentru o casă.</p>
+  </div>
+</section>
+
+<!-- GALERIE TRIUNGHIURI (bannere) -->
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <h2>Lucrările noastre</h2>
+    <p>Fiecare triunghi este un banner — click pentru a vedea proiectul.</p>
+  </div>
+  <div class="tri-grid" id="triGrid">
+    <div class="tri-item">
+      <div class="tri-clip" id="banner1" style="background-color: var(--navy-light); background-image: url('assets/work-1.jpg');"></div>
+      <div class="tri-overlay"><span>Hală industrială</span></div>
+    </div>
+    <div class="tri-item">
+      <div class="tri-clip" id="banner2" style="background-color: var(--orange); background-image: url('assets/work-2.jpg');"></div>
+      <div class="tri-overlay"><span>Structuri metalice</span></div>
+    </div>
+    <div class="tri-item">
+      <div class="tri-clip" id="banner3" style="background-color: var(--navy-light); background-image: url('assets/work-3.jpg');"></div>
+      <div class="tri-overlay"><span>Balustrade</span></div>
+    </div>
+    <div class="tri-item">
+      <div class="tri-clip" id="banner4" style="background-color: var(--orange-dark); background-image: url('assets/work-4.jpg');"></div>
+      <div class="tri-overlay"><span>Porți & Garduri</span></div>
+    </div>
+    <div class="tri-item">
+      <div class="tri-clip" id="banner5" style="background-color: var(--navy); background-image: url('assets/work-5.jpg');"></div>
+      <div class="tri-overlay"><span>Copertine</span></div>
+    </div>
+    <div class="tri-item">
+      <div class="tri-clip" id="banner6" style="background-color: var(--navy-light); background-image: url('assets/work-6.jpg');"></div>
+      <div class="tri-overlay"><span>Scări metalice</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <h2>Contactează-ne</h2>
+    <p>Solicită o ofertă personalizată pentru proiectul tău.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>AWS IRONWORK</h3>
+      <p>&#128205; Adresa: completează aici</p>
+      <p>&#128222; Telefon: completează aici</p>
+      <p>&#128231; Email: completează aici</p>
+      <p>&#128338; Program: Luni – Vineri, 08:00 – 17:00</p>
+    </div>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesaj trimis! Vă contactăm în cel mai scurt timp.');">
+      <input type="text" placeholder="Numele tău" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Telefon">
+      <textarea placeholder="Descrieți proiectul..."></textarea>
+      <button type="submit">Trimite mesajul</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 AWS IRONWORK. Toate drepturile rezervate.</p>
+</footer>
+
+<!-- BUTON ADMIN BANNERE -->
+<div style="position:fixed; bottom:20px; left:20px; z-index:200;">
+  <button onclick="toggleAdmin()" style="
+    background:var(--navy); color:var(--white); border:2px solid var(--orange);
+    padding:10px 18px; border-radius:50px; cursor:pointer; font-weight:700;
+    font-size:.8rem; font-family:'Montserrat',sans-serif;">
+    &#9998; Bannere
+  </button>
+</div>
+
+<!-- PANOU ADMIN BANNERE -->
+<div class="banner-admin" id="bannerAdmin">
+  <h3>&#9998; Schimbă bannerul</h3>
+  <label>Alege triunghiul:</label>
+  <select id="bannerSelect">
+    <option value="triLeft">Hero — triunghi stânga (imagine principală)</option>
+    <option value="banner1">Galerie — Hală industrială</option>
+    <option value="banner2">Galerie — Structuri metalice</option>
+    <option value="banner3">Galerie — Balustrade</option>
+    <option value="banner4">Galerie — Porți & Garduri</option>
+    <option value="banner5">Galerie — Copertine</option>
+    <option value="banner6">Galerie — Scări metalice</option>
+  </select>
+  <label>Încarcă imagine:</label>
+  <input type="file" id="bannerFile" accept="image/*">
+  <button onclick="applyBanner()">Aplică</button>
+</div>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Banner admin
+  function toggleAdmin() {
+    document.getElementById('bannerAdmin').classList.toggle('active');
+  }
+
+  function applyBanner() {
+    const sel = document.getElementById('bannerSelect').value;
+    const file = document.getElementById('bannerFile').files[0];
+    if (!file) { alert('Alege o imagine mai întâi.'); return; }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const el = document.getElementById(sel);
+      el.style.backgroundImage = 'url(' + e.target.result + ')';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+
+      // Salvează în localStorage
+      try {
+        localStorage.setItem('banner_' + sel, e.target.result);
+      } catch(err) {}
+
+      alert('Banner aplicat!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Restaurează bannere din localStorage
+  (function() {
+    const ids = ['triLeft','banner1','banner2','banner3','banner4','banner5','banner6'];
+    ids.forEach(id => {
+      try {
+        const saved = localStorage.getItem('banner_' + id);
+        if (saved) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.backgroundImage = 'url(' + saved + ')';
+            el.style.backgroundSize = 'cover';
+            el.style.backgroundPosition = 'center';
+          }
+        }
+      } catch(err) {}
+    });
+  })();
+</script>
+
+</body>
+</html>
