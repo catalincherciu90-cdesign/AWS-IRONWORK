@@ -3,530 +3,604 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AWS IRONWORK</title>
+  <title>AWS IRONWORK — Construcții Metalice</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --orange: #e8872b;
-      --orange-dark: #d47520;
-      --navy: #1e2d3d;
-      --navy-light: #2a3f54;
-      --white: #ffffff;
-      --gray-light: #f5f5f5;
-      --gray: #888;
-      --text: #333;
+      --bg: #0c0c0c;
+      --surface: #161616;
+      --surface-2: #1e1e1e;
+      --border: #2a2a2a;
+      --amber: #f5a623;
+      --amber-dark: #d48b1a;
+      --amber-glow: rgba(245,166,35,.15);
+      --spark: #e53e3e;
+      --text: #f0f0f0;
+      --text-muted: #888;
+      --text-dim: #555;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Open Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       color: var(--text);
-      background: var(--white);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
     /* ─── NAV ─── */
     .nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 40px;
-      height: 70px;
-      background: var(--navy);
-      transition: box-shadow .3s;
+      height: 72px;
+      background: rgba(12,12,12,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, background .3s;
     }
-    .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.3); }
+    .nav.scrolled {
+      border-bottom-color: var(--border);
+      background: rgba(12,12,12,.95);
+    }
     .nav-logo {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.5rem;
-      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--text);
       text-decoration: none;
-      letter-spacing: 2px;
+      letter-spacing: 4px;
     }
-    .nav-logo span { color: var(--orange); }
-    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
     .nav-links a {
-      color: var(--white);
+      color: var(--text-muted);
       text-decoration: none;
-      font-weight: 600;
-      font-size: .9rem;
-      letter-spacing: 1px;
+      font-weight: 500;
+      font-size: .8rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       transition: color .3s;
     }
-    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover { color: var(--amber); }
     .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
     .nav-toggle span {
-      display: block; width: 28px; height: 3px;
-      background: var(--white); margin: 5px 0;
+      display: block; width: 24px; height: 2px;
+      background: var(--text); margin: 5px 0;
       transition: .3s;
     }
 
-    /* ─── HERO (layout ca în referință) ─── */
+    /* ─── HERO ─── */
     .hero {
       position: relative;
       width: 100%;
       height: 100vh;
-      min-height: 600px;
+      min-height: 650px;
       overflow: hidden;
-      background: var(--orange);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
     }
 
-    /* Poza — stânga-sus, tăiată diagonal */
-    .hero-photo {
+    .hero-bg {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 50%;
-      height: 78%;
-      clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
-      background: linear-gradient(145deg, #555 0%, #2a2a2a 50%, #1a1a1a 100%);
+      inset: 0;
+      background: linear-gradient(145deg, #1a1a1a 0%, #0c0c0c 40%, #111 100%);
       background-size: cover;
       background-position: center;
-      z-index: 5;
     }
-    .hero-photo::after {
+    .hero-bg::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom right, rgba(0,0,0,.05), rgba(0,0,0,.2));
+      background: linear-gradient(to right, rgba(12,12,12,.4), rgba(12,12,12,.85));
     }
 
-    /* Bleumarin sus-dreapta — banda de titlu */
-    .hero-navy-top {
+    .hero-sparks {
       position: absolute;
-      top: 70px;
-      right: 0;
-      width: 52%;
-      height: 20%;
-      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
-      background: var(--navy);
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 5%;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
     }
-    .hero-navy-top h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 2.8rem;
-      color: var(--white);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      line-height: 1.05;
-    }
-    .hero-navy-top .hero-label {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: .85rem;
-      color: rgba(255,255,255,.6);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    /* Chevron bleumarin dreapta-jos — forma de săgeată */
-    .hero-navy-chevron {
+    .spark {
       position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 42%;
-      height: 50%;
-      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%, 15% 55%);
-      background: var(--navy);
-      z-index: 4;
+      width: 2px;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(245,166,35,.6);
+      animation: sparkFloat linear infinite;
+      opacity: 0;
+    }
+    @keyframes sparkFloat {
+      0% { opacity: 0; transform: translateY(0) translateX(0); }
+      10% { opacity: 1; }
+      90% { opacity: .6; }
+      100% { opacity: 0; transform: translateY(-120vh) translateX(40px); }
     }
 
-    /* Conținut text — pe zona portocalie, dreapta */
     .hero-content {
-      position: absolute;
-      top: 32%;
-      right: 5%;
+      position: relative;
       z-index: 10;
-      max-width: 400px;
-      text-align: right;
+      padding: 0 60px;
+      max-width: 750px;
     }
-    .hero-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: var(--navy);
-      letter-spacing: 1px;
+    .hero-tag {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      padding: 6px 16px;
+      margin-bottom: 24px;
     }
     .hero-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.8rem;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 15px;
-      text-transform: uppercase;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: .95;
+      color: var(--text);
+      letter-spacing: 3px;
+      margin-bottom: 20px;
     }
+    .hero-title span { color: var(--amber); }
     .hero-desc {
-      color: rgba(255,255,255,.85);
-      font-size: .9rem;
-      line-height: 1.6;
-      margin-bottom: 25px;
-      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 36px;
     }
     .hero-btn {
-      display: inline-block;
-      padding: 14px 36px;
-      background: var(--navy);
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--amber);
+      color: var(--bg);
+      font-family: 'Inter', sans-serif;
       font-weight: 700;
-      font-size: .9rem;
+      font-size: .85rem;
       text-decoration: none;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: background .3s;
+      letter-spacing: 2px;
+      transition: background .3s, box-shadow .3s;
     }
-    .hero-btn:hover { background: var(--navy-light); }
+    .hero-btn:hover {
+      background: var(--amber-dark);
+      box-shadow: 0 0 30px rgba(245,166,35,.3);
+    }
+    .hero-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-    /* Bandă de jos — company name stânga, URL dreapta */
-    .hero-bottom {
+    .hero-scroll {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 10;
       display: flex;
+      flex-direction: column;
       align-items: center;
-    }
-    .hero-bottom-left {
-      background: var(--navy-light);
-      clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding: 0 50px 0 40px;
-      min-width: 320px;
-    }
-    .hero-bottom-left span {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--white);
+      gap: 8px;
+      color: var(--text-dim);
+      font-size: .65rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      font-size: .85rem;
     }
-    .hero-bottom-right {
-      margin-left: auto;
-      height: 100%;
-      display: flex;
-      align-items: center;
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
     }
-    .hero-bottom-right span {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--white);
-      font-size: .75rem;
-      letter-spacing: 1px;
-      opacity: .9;
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .3; }
+      50% { opacity: 1; }
     }
 
-    /* ─── BANNER ADMIN PANEL (editare triunghiuri) ─── */
+    /* ─── SECTION SHARED ─── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--text);
+      letter-spacing: 2px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 12px auto 0;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    /* ─── SERVICII ─── */
+    .services {
+      padding: 120px 40px;
+      background: var(--surface);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--surface-2);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+      border-left: 2px solid transparent;
+    }
+    .service-card:hover {
+      background: #222;
+      border-left-color: var(--amber);
+    }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color .3s;
+    }
+    .service-card:hover .service-num { color: var(--amber); }
+    .service-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats {
+      padding: 60px 40px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      padding: 120px 40px;
+      background: var(--bg);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-img {
+      aspect-ratio: 4/5;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, var(--bg), transparent);
+    }
+    .about-img-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+      background-size: cover;
+      background-position: center;
+    }
+    .about-text .section-label { text-align: left; }
+    .about-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--text);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .about-text h2 span { color: var(--amber); }
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: .92rem;
+    }
+    .about-line {
+      width: 50px;
+      height: 2px;
+      background: var(--amber);
+      margin-top: 24px;
+    }
+
+    /* ─── GALERIE ─── */
+    .gallery {
+      padding: 120px 40px;
+      background: var(--surface);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 4px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+      background: var(--surface-2);
+    }
+    .gallery-item:first-child {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+    .gallery-item-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--surface-2);
+      transition: transform .6s ease;
+    }
+    .gallery-item:hover .gallery-item-bg { transform: scale(1.08); }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,12,12,.9) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-overlay span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: 2px;
+    }
+    .gallery-item-overlay small {
+      color: var(--amber);
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      padding: 120px 40px;
+      background: var(--bg);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-info .section-label { text-align: left; }
+    .contact-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--text);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    .contact-detail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .contact-detail-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber);
+      font-size: .9rem;
+    }
+    .contact-detail p {
+      color: var(--text-muted);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+    .contact-detail strong {
+      color: var(--text);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+      font-size: .78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color .3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: var(--text-dim); }
+    .contact-form textarea { height: 130px; resize: vertical; }
+    .contact-form button {
+      padding: 16px 40px;
+      background: var(--amber);
+      color: var(--bg);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background .3s, box-shadow .3s;
+      width: 100%;
+    }
+    .contact-form button:hover {
+      background: var(--amber-dark);
+      box-shadow: 0 0 20px rgba(245,166,35,.2);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer p {
+      color: var(--text-dim);
+      font-size: .8rem;
+    }
+    .footer a { color: var(--amber); text-decoration: none; }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: .85rem;
+      transition: border-color .3s, color .3s;
+    }
+    .footer-social a:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* ─── BANNER ADMIN ─── */
     .banner-admin {
       display: none;
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 200;
-      background: var(--navy);
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,.4);
-      color: var(--white);
+      background: var(--surface-2);
+      padding: 24px;
+      border: 1px solid var(--border);
+      color: var(--text);
       max-width: 350px;
     }
     .banner-admin.active { display: block; }
     .banner-admin h3 {
-      font-family: 'Montserrat', sans-serif;
-      margin-bottom: 15px;
-      font-size: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      color: var(--amber);
     }
     .banner-admin label {
       display: block;
-      font-size: .85rem;
-      margin-bottom: 5px;
-      color: var(--orange);
+      font-size: .75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--text-muted);
     }
-    .banner-admin input[type="file"],
-    .banner-admin input[type="text"] {
+    .banner-admin select,
+    .banner-admin input[type="file"] {
       width: 100%;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      border: 1px solid var(--navy-light);
-      border-radius: 6px;
-      background: var(--navy-light);
-      color: var(--white);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
       font-size: .85rem;
-    }
-    .banner-admin select {
-      width: 100%;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      border-radius: 6px;
-      background: var(--navy-light);
-      color: var(--white);
-      border: 1px solid var(--navy-light);
     }
     .banner-admin button {
-      padding: 10px 20px;
-      background: var(--orange);
-      color: var(--white);
+      padding: 12px 24px;
+      background: var(--amber);
+      color: var(--bg);
       border: none;
-      border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
-      font-size: .85rem;
-    }
-    .banner-admin button:hover { background: var(--orange-dark); }
-
-    /* ─── SERVICII ─── */
-    .services {
-      padding: 100px 40px;
-      background: var(--gray-light);
-    }
-    .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    .section-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 2.2rem;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .section-header p {
-      color: var(--gray);
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .service-card {
-      background: var(--white);
-      padding: 40px 30px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform .3s, box-shadow .3s;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 4px;
-      background: var(--orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .3s;
-    }
-    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
-    .service-card:hover::before { transform: scaleX(1); }
-    .service-icon {
-      width: 60px;
-      height: 60px;
-      background: var(--orange);
-      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      color: var(--white);
-      font-size: 1.5rem;
-    }
-    .service-card h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .service-card p {
-      color: var(--gray);
-      font-size: .9rem;
-      line-height: 1.6;
-    }
-
-    /* ─── ABOUT (cu triunghi decorativ) ─── */
-    .about {
-      position: relative;
-      padding: 100px 40px;
-      background: var(--navy);
-      overflow: hidden;
-    }
-    .about-triangle {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 40%;
-      height: 100%;
-      clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%);
-      background: var(--orange);
-      opacity: .1;
-    }
-    .about-content {
-      max-width: 700px;
-      position: relative;
-      z-index: 2;
-    }
-    .about-content h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 2.2rem;
-      color: var(--white);
-      margin-bottom: 20px;
-    }
-    .about-content h2 span { color: var(--orange); }
-    .about-content p {
-      color: rgba(255,255,255,.7);
-      line-height: 1.8;
-      margin-bottom: 15px;
-    }
-
-    /* ─── GALERIE TRIUNGHIURI (bannere) ─── */
-    .gallery {
-      padding: 100px 40px;
-      background: var(--gray-light);
-    }
-    .tri-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .tri-item {
-      position: relative;
-      aspect-ratio: 1;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .3s;
-    }
-    .tri-item:hover { transform: scale(1.03); z-index: 2; }
-    .tri-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .tri-item .tri-clip {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(50% 5%, 95% 95%, 5% 95%);
-      background-size: cover;
-      background-position: center;
-      background-color: var(--navy-light);
-    }
-    .tri-item:nth-child(even) .tri-clip {
-      clip-path: polygon(5% 5%, 95% 5%, 50% 95%);
-    }
-    .tri-item .tri-overlay {
-      position: absolute;
-      inset: 0;
-      clip-path: inherit;
-      background: linear-gradient(to bottom, transparent 50%, rgba(30,45,61,.8));
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 25%;
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .tri-item:hover .tri-overlay { opacity: 1; }
-    .tri-overlay span {
-      color: var(--white);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: .85rem;
+      font-size: .8rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-    }
-
-    /* ─── CONTACT ─── */
-    .contact {
-      padding: 100px 40px;
-      background: var(--white);
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .contact-info h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 20px;
-    }
-    .contact-info p {
-      color: var(--gray);
-      line-height: 1.8;
-      margin-bottom: 10px;
-    }
-    .contact-form input,
-    .contact-form textarea {
       width: 100%;
-      padding: 14px 16px;
-      margin-bottom: 15px;
-      border: 2px solid #e0e0e0;
-      font-family: 'Open Sans', sans-serif;
-      font-size: .9rem;
-      transition: border-color .3s;
-      background: var(--gray-light);
-    }
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      outline: none;
-      border-color: var(--orange);
-    }
-    .contact-form textarea { height: 130px; resize: vertical; }
-    .contact-form button {
-      padding: 14px 40px;
-      background: var(--orange);
-      color: var(--white);
-      border: none;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: .95rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
       transition: background .3s;
     }
-    .contact-form button:hover { background: var(--orange-dark); }
-
-    /* ─── FOOTER ─── */
-    .footer {
-      background: var(--navy);
-      padding: 40px;
-      text-align: center;
-    }
-    .footer p {
-      color: rgba(255,255,255,.4);
-      font-size: .85rem;
-    }
-    .footer a { color: var(--orange); text-decoration: none; }
+    .banner-admin button:hover { background: var(--amber-dark); }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
@@ -536,37 +610,41 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 70px; left: 0; right: 0;
-        background: var(--navy);
-        padding: 20px;
-        gap: 15px;
+        top: 72px; left: 0; right: 0;
+        background: rgba(12,12,12,.98);
+        backdrop-filter: blur(20px);
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
       }
       .nav-toggle { display: block; }
 
-      .hero { min-height: 500px; }
-      .hero-photo {
-        width: 100%; height: 45%;
-        clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
-      }
-      .hero-navy-top {
-        width: 60%; height: 14%;
-        clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-      }
-      .hero-navy-top h2 { font-size: 1.6rem; }
-      .hero-navy-chevron {
-        width: 55%; height: 35%;
-        clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 10% 60%);
-      }
-      .hero-content {
-        right: auto; left: 50%; transform: translateX(-50%);
-        text-align: center; max-width: 90%; top: 48%;
-      }
-      .hero-title { font-size: 1.4rem; }
-      .hero-subtitle { font-size: 1.1rem; }
-      .hero-bottom-left { min-width: auto; padding: 0 20px; }
+      .hero { min-height: 550px; }
+      .hero-content { padding: 0 24px; }
+      .hero-scroll { display: none; }
 
-      .tri-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .services { padding: 80px 20px; }
+      .services-grid { gap: 2px; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+
+      .about { padding: 80px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-img { max-height: 300px; }
+
+      .gallery { padding: 80px 20px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-row: span 1; }
+
+      .contact { padding: 80px 20px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 30px 20px;
+      }
     }
   </style>
 </head>
@@ -586,124 +664,174 @@
   </button>
 </nav>
 
-<!-- HERO — layout ca în referință -->
+<!-- HERO -->
 <section class="hero" id="hero">
-  <!-- Poza stânga-sus, tăiată diagonal -->
-  <div class="hero-photo" id="triLeft"
-       style="background-image: url('assets/hero-bg.jpg');"></div>
+  <div class="hero-bg" id="heroBg" style="background-image: url('assets/hero-bg.jpg');"></div>
+  <div class="hero-sparks" id="heroSparks"></div>
 
-  <!-- Navy sus-dreapta — titlu mare -->
-  <div class="hero-navy-top">
-    <div>
-      <p class="hero-label">Construcții metalice</p>
-      <h2>AWS<br>IRONWORK</h2>
-    </div>
-  </div>
-
-  <!-- Chevron navy dreapta-jos -->
-  <div class="hero-navy-chevron"></div>
-
-  <!-- Conținut text pe zona portocalie -->
   <div class="hero-content">
-    <p class="hero-subtitle">De ce noi?</p>
-    <h1 class="hero-title">Lucrări de fier<br>la cele mai înalte<br>standarde</h1>
-    <p class="hero-desc">Echipa noastră transformă fierul în structuri solide, durabile și estetic impecabile. De la hale industriale la balustrade și porți.</p>
-    <a href="#contact" class="hero-btn">Cere ofertă</a>
+    <div class="hero-tag">Construcții metalice</div>
+    <h1 class="hero-title">FORJĂM<br><span>VIITORUL</span><br>DIN OȚEL</h1>
+    <p class="hero-desc">Structuri metalice industriale și decorative, executate cu precizie și pasiune. De la hale la balustrade — fiecare sudură contează.</p>
+    <a href="#contact" class="hero-btn">
+      Cere ofertă
+      <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </a>
   </div>
 
-  <!-- Bandă de jos -->
-  <div class="hero-bottom">
-    <div class="hero-bottom-left">
-      <span>AWS IRONWORK</span>
-    </div>
-    <div class="hero-bottom-right">
-      <span>Calitate &bull; Precizie &bull; Rezistență</span>
-    </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    scroll
   </div>
 </section>
 
 <!-- SERVICII -->
 <section class="services" id="services">
   <div class="section-header">
-    <h2>Serviciile noastre</h2>
-    <p>Oferim soluții complete de construcții metalice, de la proiectare la montaj.</p>
+    <p class="section-label">Ce facem</p>
+    <h2>Servicii de construcții metalice</h2>
+    <p>Soluții complete, de la proiectare la montaj pe șantier.</p>
   </div>
   <div class="services-grid">
     <div class="service-card">
-      <div class="service-icon">&#9881;</div>
+      <div class="service-num">01</div>
       <h3>Hale metalice</h3>
-      <p>Proiectare și execuție hale industriale, depozite și spații comerciale cu structură metalică rezistentă.</p>
+      <p>Proiectare și execuție hale industriale, depozite și spații comerciale cu structură metalică rezistentă la seism și intemperii.</p>
     </div>
     <div class="service-card">
-      <div class="service-icon">&#9670;</div>
+      <div class="service-num">02</div>
       <h3>Confecții metalice</h3>
-      <p>Porți, garduri, balustrade, scări, copertine — toate la comandă, cu finisaje superioare.</p>
+      <p>Porți, garduri, balustrade, scări și copertine — toate la comandă, cu finisaje superioare și design personalizat.</p>
     </div>
     <div class="service-card">
-      <div class="service-icon">&#9733;</div>
+      <div class="service-num">03</div>
       <h3>Sudură & montaj</h3>
-      <p>Sudură certificată MIG/MAG/TIG, montaj la fața locului și service pentru structuri existente.</p>
+      <p>Sudură certificată MIG/MAG/TIG, montaj profesional la fața locului și service pentru structuri metalice existente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Ani experiență</div>
+    </div>
+    <div>
+      <div class="stat-num">250+</div>
+      <div class="stat-label">Proiecte livrate</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Materiale certificate</div>
+    </div>
+    <div>
+      <div class="stat-num">48h</div>
+      <div class="stat-label">Timp ofertă</div>
     </div>
   </div>
 </section>
 
 <!-- DESPRE NOI -->
 <section class="about" id="about">
-  <div class="about-triangle"></div>
-  <div class="about-content">
-    <h2>De ce <span>AWS IRONWORK</span>?</h2>
-    <p>Cu experiență de peste 10 ani în domeniul construcțiilor metalice, echipa AWS IRONWORK livrează proiecte la timp, cu materiale certificate și manoperă de cea mai înaltă calitate.</p>
-    <p>Fiecare lucrare este tratată cu aceeași atenție la detaliu, fie că e vorba de o hală industrială de 2000 mp sau de o balustradă decorativă pentru o casă.</p>
+  <div class="about-grid">
+    <div class="about-img">
+      <div class="about-img-inner" id="aboutImg" style="background-image: url('assets/hero-bg.jpg');"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Despre noi</p>
+      <h2>Măiestrie în fiecare <span>sudură</span></h2>
+      <p>Cu experiență de peste 10 ani în domeniul construcțiilor metalice, echipa AWS IRONWORK livrează proiecte la timp, cu materiale certificate și manoperă de cea mai înaltă calitate.</p>
+      <p>Fiecare lucrare este tratată cu aceeași atenție la detaliu, fie că e vorba de o hală industrială de 2000 mp sau de o balustradă decorativă pentru o casă.</p>
+      <div class="about-line"></div>
+    </div>
   </div>
 </section>
 
-<!-- GALERIE TRIUNGHIURI (bannere) -->
+<!-- GALERIE -->
 <section class="gallery" id="gallery">
   <div class="section-header">
+    <p class="section-label">Portofoliu</p>
     <h2>Lucrările noastre</h2>
-    <p>Fiecare triunghi este un banner — click pentru a vedea proiectul.</p>
+    <p>Proiecte finalizate din portofoliul AWS IRONWORK.</p>
   </div>
-  <div class="tri-grid" id="triGrid">
-    <div class="tri-item">
-      <div class="tri-clip" id="banner1" style="background-color: var(--navy-light); background-image: url('assets/work-1.jpg');"></div>
-      <div class="tri-overlay"><span>Hală industrială</span></div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner1"></div>
+      <div class="gallery-item-overlay">
+        <span>Hală industrială</span>
+        <small>Structuri portante</small>
+      </div>
     </div>
-    <div class="tri-item">
-      <div class="tri-clip" id="banner2" style="background-color: var(--orange); background-image: url('assets/work-2.jpg');"></div>
-      <div class="tri-overlay"><span>Structuri metalice</span></div>
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner2"></div>
+      <div class="gallery-item-overlay">
+        <span>Structuri metalice</span>
+        <small>Cadre și grinzi</small>
+      </div>
     </div>
-    <div class="tri-item">
-      <div class="tri-clip" id="banner3" style="background-color: var(--navy-light); background-image: url('assets/work-3.jpg');"></div>
-      <div class="tri-overlay"><span>Balustrade</span></div>
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner3"></div>
+      <div class="gallery-item-overlay">
+        <span>Balustrade</span>
+        <small>Design modern</small>
+      </div>
     </div>
-    <div class="tri-item">
-      <div class="tri-clip" id="banner4" style="background-color: var(--orange-dark); background-image: url('assets/work-4.jpg');"></div>
-      <div class="tri-overlay"><span>Porți & Garduri</span></div>
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner4"></div>
+      <div class="gallery-item-overlay">
+        <span>Porți & Garduri</span>
+        <small>Rezidențial</small>
+      </div>
     </div>
-    <div class="tri-item">
-      <div class="tri-clip" id="banner5" style="background-color: var(--navy); background-image: url('assets/work-5.jpg');"></div>
-      <div class="tri-overlay"><span>Copertine</span></div>
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner5"></div>
+      <div class="gallery-item-overlay">
+        <span>Copertine</span>
+        <small>Protecție & design</small>
+      </div>
     </div>
-    <div class="tri-item">
-      <div class="tri-clip" id="banner6" style="background-color: var(--navy-light); background-image: url('assets/work-6.jpg');"></div>
-      <div class="tri-overlay"><span>Scări metalice</span></div>
+    <div class="gallery-item">
+      <div class="gallery-item-bg" id="banner6"></div>
+      <div class="gallery-item-overlay">
+        <span>Scări metalice</span>
+        <small>Interior & exterior</small>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="section-header">
-    <h2>Contactează-ne</h2>
-    <p>Solicită o ofertă personalizată pentru proiectul tău.</p>
-  </div>
   <div class="contact-grid">
     <div class="contact-info">
-      <h3>AWS IRONWORK</h3>
-      <p>&#128205; Adresa: completează aici</p>
-      <p>&#128222; Telefon: completează aici</p>
-      <p>&#128231; Email: completează aici</p>
-      <p>&#128338; Program: Luni – Vineri, 08:00 – 17:00</p>
+      <p class="section-label">Contact</p>
+      <h3>Hai să construim împreună</h3>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9906;</div>
+        <div>
+          <p><strong>Adresă</strong>Completează aici</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9742;</div>
+        <div>
+          <p><strong>Telefon</strong>Completează aici</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9993;</div>
+        <div>
+          <p><strong>Email</strong>Completează aici</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9201;</div>
+        <div>
+          <p><strong>Program</strong>Luni – Vineri, 08:00 – 17:00</p>
+        </div>
+      </div>
     </div>
     <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesaj trimis! Vă contactăm în cel mai scurt timp.');">
       <input type="text" placeholder="Numele tău" required>
@@ -717,25 +845,32 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>&copy; 2026 AWS IRONWORK. Toate drepturile rezervate.</p>
+  <p>&copy; 2026 <a href="#">AWS IRONWORK</a>. Toate drepturile rezervate.</p>
+  <div class="footer-social">
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="Instagram">ig</a>
+    <a href="#" aria-label="WhatsApp">wa</a>
+  </div>
 </footer>
 
 <!-- BUTON ADMIN BANNERE -->
 <div style="position:fixed; bottom:20px; left:20px; z-index:200;">
   <button onclick="toggleAdmin()" style="
-    background:var(--navy); color:var(--white); border:2px solid var(--orange);
-    padding:10px 18px; border-radius:50px; cursor:pointer; font-weight:700;
-    font-size:.8rem; font-family:'Montserrat',sans-serif;">
-    &#9998; Bannere
+    background:var(--surface-2); color:var(--amber); border:1px solid var(--border);
+    padding:10px 18px; cursor:pointer; font-weight:600;
+    font-size:.75rem; font-family:'Inter',sans-serif; letter-spacing:1px;
+    text-transform:uppercase; transition: border-color .3s;">
+    Admin
   </button>
 </div>
 
-<!-- PANOU ADMIN BANNERE -->
+<!-- PANOU ADMIN -->
 <div class="banner-admin" id="bannerAdmin">
-  <h3>&#9998; Schimbă bannerul</h3>
-  <label>Alege triunghiul:</label>
+  <h3>Schimbă imaginea</h3>
+  <label>Alege secțiunea:</label>
   <select id="bannerSelect">
-    <option value="triLeft">Hero — poza principală (stânga-sus)</option>
+    <option value="heroBg">Hero — fundal principal</option>
+    <option value="aboutImg">Despre noi — imagine</option>
     <option value="banner1">Galerie — Hală industrială</option>
     <option value="banner2">Galerie — Structuri metalice</option>
     <option value="banner3">Galerie — Balustrade</option>
@@ -749,21 +884,36 @@
 </div>
 
 <script>
+  // Sparks
+  (function() {
+    var c = document.getElementById('heroSparks');
+    for (var i = 0; i < 20; i++) {
+      var s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.bottom = '-10px';
+      s.style.animationDuration = (3 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
+      c.appendChild(s);
+    }
+  })();
+
   // Nav scroll
-  window.addEventListener('scroll', () => {
+  window.addEventListener('scroll', function() {
     document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
   });
 
   // Mobile menu
-  document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navToggle').addEventListener('click', function() {
     document.getElementById('navLinks').classList.toggle('open');
   });
 
   // Smooth scroll
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
       e.preventDefault();
-      const t = document.querySelector(a.getAttribute('href'));
+      var t = document.querySelector(a.getAttribute('href'));
       if (t) t.scrollIntoView({ behavior: 'smooth' });
       document.getElementById('navLinks').classList.remove('open');
     });
@@ -775,35 +925,29 @@
   }
 
   function applyBanner() {
-    const sel = document.getElementById('bannerSelect').value;
-    const file = document.getElementById('bannerFile').files[0];
+    var sel = document.getElementById('bannerSelect').value;
+    var file = document.getElementById('bannerFile').files[0];
     if (!file) { alert('Alege o imagine mai întâi.'); return; }
-
-    const reader = new FileReader();
+    var reader = new FileReader();
     reader.onload = function(e) {
-      const el = document.getElementById(sel);
+      var el = document.getElementById(sel);
       el.style.backgroundImage = 'url(' + e.target.result + ')';
       el.style.backgroundSize = 'cover';
       el.style.backgroundPosition = 'center';
-
-      // Salvează în localStorage
-      try {
-        localStorage.setItem('banner_' + sel, e.target.result);
-      } catch(err) {}
-
-      alert('Banner aplicat!');
+      try { localStorage.setItem('banner_' + sel, e.target.result); } catch(err) {}
+      alert('Imagine aplicată!');
     };
     reader.readAsDataURL(file);
   }
 
-  // Restaurează bannere din localStorage
+  // Restore from localStorage
   (function() {
-    const ids = ['triLeft','banner1','banner2','banner3','banner4','banner5','banner6'];
-    ids.forEach(id => {
+    var ids = ['heroBg','aboutImg','banner1','banner2','banner3','banner4','banner5','banner6'];
+    ids.forEach(function(id) {
       try {
-        const saved = localStorage.getItem('banner_' + id);
+        var saved = localStorage.getItem('banner_' + id);
         if (saved) {
-          const el = document.getElementById(id);
+          var el = document.getElementById(id);
           if (el) {
             el.style.backgroundImage = 'url(' + saved + ')';
             el.style.backgroundSize = 'cover';
