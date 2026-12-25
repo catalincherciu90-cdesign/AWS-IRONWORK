@@ -69,112 +69,132 @@
       transition: .3s;
     }
 
-    /* ─── HERO ─── */
+    /* ─── HERO (layout ca în referință) ─── */
     .hero {
       position: relative;
       width: 100%;
       height: 100vh;
       min-height: 600px;
       overflow: hidden;
-      background: var(--navy);
+      background: var(--orange);
     }
 
-    /* Triunghi stânga — banner principal (imagine) */
-    .hero-triangle-left {
+    /* Poza — stânga-sus, tăiată diagonal */
+    .hero-photo {
       position: absolute;
       top: 0;
       left: 0;
-      width: 55%;
-      height: 100%;
-      clip-path: polygon(0 0, 100% 0, 65% 100%, 0 100%);
+      width: 50%;
+      height: 78%;
+      clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+      background: linear-gradient(145deg, #555 0%, #2a2a2a 50%, #1a1a1a 100%);
       background-size: cover;
       background-position: center;
-      background-image: url('assets/hero-bg.jpg');
-      z-index: 2;
+      z-index: 5;
     }
-    .hero-triangle-left::after {
+    .hero-photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(30,45,61,.3) 0%, rgba(30,45,61,.1) 100%);
+      background: linear-gradient(to bottom right, rgba(0,0,0,.05), rgba(0,0,0,.2));
     }
 
-    /* Triunghi portocaliu — accent geometric */
-    .hero-triangle-orange {
+    /* Bleumarin sus-dreapta — banda de titlu */
+    .hero-navy-top {
       position: absolute;
-      top: 0;
-      left: 38%;
-      width: 30%;
-      height: 100%;
-      clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
-      background: var(--orange);
-      z-index: 3;
-      opacity: .92;
+      top: 70px;
+      right: 0;
+      width: 52%;
+      height: 20%;
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+      background: var(--navy);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 5%;
+    }
+    .hero-navy-top h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.8rem;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      line-height: 1.05;
+    }
+    .hero-navy-top .hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      color: rgba(255,255,255,.6);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    /* Triunghi mic decorativ */
-    .hero-triangle-accent {
+    /* Chevron bleumarin dreapta-jos — forma de săgeată */
+    .hero-navy-chevron {
       position: absolute;
       bottom: 0;
-      right: 15%;
-      width: 20%;
+      right: 0;
+      width: 42%;
       height: 50%;
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
-      background: var(--orange-dark);
-      opacity: .15;
-      z-index: 1;
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%, 15% 55%);
+      background: var(--navy);
+      z-index: 4;
     }
 
-    /* Zona de conținut dreapta */
+    /* Conținut text — pe zona portocalie, dreapta */
     .hero-content {
       position: absolute;
-      top: 50%;
+      top: 32%;
       right: 5%;
-      transform: translateY(-50%);
       z-index: 10;
-      max-width: 420px;
+      max-width: 400px;
       text-align: right;
     }
     .hero-subtitle {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: .9rem;
-      color: var(--orange);
-      letter-spacing: 3px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--navy);
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hero-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 3.2rem;
+      font-size: 1.8rem;
       color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 20px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      text-transform: uppercase;
     }
     .hero-desc {
-      color: rgba(255,255,255,.75);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 30px;
+      color: rgba(255,255,255,.85);
+      font-size: .9rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-style: italic;
     }
     .hero-btn {
       display: inline-block;
       padding: 14px 36px;
-      background: var(--orange);
+      background: var(--navy);
       color: var(--white);
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      font-size: .95rem;
+      font-size: .9rem;
       text-decoration: none;
       text-transform: uppercase;
       letter-spacing: 1px;
-      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
       transition: background .3s;
     }
-    .hero-btn:hover { background: var(--orange-dark); }
+    .hero-btn:hover { background: var(--navy-light); }
 
-    /* Banda de jos a heroului — company name */
+    /* Bandă de jos — company name stânga, URL dreapta */
     .hero-bottom {
       position: absolute;
       bottom: 0;
@@ -187,12 +207,12 @@
     }
     .hero-bottom-left {
       background: var(--navy-light);
-      clip-path: polygon(0 0, 95% 0, 100% 100%, 0 100%);
+      clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
       height: 100%;
       display: flex;
       align-items: center;
-      padding: 0 40px 0 40px;
-      min-width: 300px;
+      padding: 0 50px 0 40px;
+      min-width: 320px;
     }
     .hero-bottom-left span {
       font-family: 'Montserrat', sans-serif;
@@ -204,15 +224,16 @@
     }
     .hero-bottom-right {
       margin-left: auto;
-      padding-right: 40px;
+      height: 100%;
       display: flex;
       align-items: center;
-      height: 100%;
     }
     .hero-bottom-right span {
-      color: rgba(255,255,255,.5);
-      font-size: .8rem;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--white);
+      font-size: .75rem;
       letter-spacing: 1px;
+      opacity: .9;
     }
 
     /* ─── BANNER ADMIN PANEL (editare triunghiuri) ─── */
@@ -523,16 +544,25 @@
       .nav-toggle { display: block; }
 
       .hero { min-height: 500px; }
-      .hero-triangle-left { width: 100%; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 80%); }
-      .hero-triangle-orange {
-        left: 0; width: 100%; top: auto; bottom: 0; height: 55%;
-        clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+      .hero-photo {
+        width: 100%; height: 45%;
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+      }
+      .hero-navy-top {
+        width: 60%; height: 14%;
+        clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .hero-navy-top h2 { font-size: 1.6rem; }
+      .hero-navy-chevron {
+        width: 55%; height: 35%;
+        clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 10% 60%);
       }
       .hero-content {
-        right: auto; left: 50%; transform: translate(-50%, -40%);
-        text-align: center; max-width: 90%; top: 60%;
+        right: auto; left: 50%; transform: translateX(-50%);
+        text-align: center; max-width: 90%; top: 48%;
       }
-      .hero-title { font-size: 2rem; }
+      .hero-title { font-size: 1.4rem; }
+      .hero-subtitle { font-size: 1.1rem; }
       .hero-bottom-left { min-width: auto; padding: 0 20px; }
 
       .tri-grid { grid-template-columns: repeat(2, 1fr); }
@@ -556,22 +586,26 @@
   </button>
 </nav>
 
-<!-- HERO cu triunghiuri -->
+<!-- HERO — layout ca în referință -->
 <section class="hero" id="hero">
-  <!-- Triunghiul stânga — banner imagine -->
-  <div class="hero-triangle-left" id="triLeft"
-       style="background: linear-gradient(135deg, #3a3a3a 0%, #1a1a1a 60%, #e8872b 100%); background-image: url('assets/hero-bg.jpg'); background-size: cover; background-position: center;">
+  <!-- Poza stânga-sus, tăiată diagonal -->
+  <div class="hero-photo" id="triLeft"
+       style="background-image: url('assets/hero-bg.jpg');"></div>
+
+  <!-- Navy sus-dreapta — titlu mare -->
+  <div class="hero-navy-top">
+    <div>
+      <p class="hero-label">Construcții metalice</p>
+      <h2>AWS<br>IRONWORK</h2>
+    </div>
   </div>
 
-  <!-- Triunghiul portocaliu central -->
-  <div class="hero-triangle-orange" id="triOrange"></div>
+  <!-- Chevron navy dreapta-jos -->
+  <div class="hero-navy-chevron"></div>
 
-  <!-- Triunghi decorativ -->
-  <div class="hero-triangle-accent"></div>
-
-  <!-- Conținut -->
+  <!-- Conținut text pe zona portocalie -->
   <div class="hero-content">
-    <p class="hero-subtitle">Construcții metalice</p>
+    <p class="hero-subtitle">De ce noi?</p>
     <h1 class="hero-title">Lucrări de fier<br>la cele mai înalte<br>standarde</h1>
     <p class="hero-desc">Echipa noastră transformă fierul în structuri solide, durabile și estetic impecabile. De la hale industriale la balustrade și porți.</p>
     <a href="#contact" class="hero-btn">Cere ofertă</a>
@@ -701,7 +735,7 @@
   <h3>&#9998; Schimbă bannerul</h3>
   <label>Alege triunghiul:</label>
   <select id="bannerSelect">
-    <option value="triLeft">Hero — triunghi stânga (imagine principală)</option>
+    <option value="triLeft">Hero — poza principală (stânga-sus)</option>
     <option value="banner1">Galerie — Hală industrială</option>
     <option value="banner2">Galerie — Structuri metalice</option>
     <option value="banner3">Galerie — Balustrade</option>
