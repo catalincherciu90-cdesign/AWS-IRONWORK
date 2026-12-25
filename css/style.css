@@ -361,6 +361,20 @@ a[href^="tel:"] { color: var(--amber); white-space: nowrap; text-underline-offse
 
 a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
+/* LEGAL */
+.legal { max-width: 760px; margin: 0 auto; padding: 24px 40px 110px; }
+.legal h2 { font-size: 1.35rem; font-weight: 600; margin: 44px 0 12px; }
+.legal p, .legal li { color: var(--text-muted); line-height: 1.75; }
+.legal p + p { margin-top: 12px; }
+.legal ul { padding-left: 20px; }
+.legal li { margin-bottom: 8px; }
+.legal ul + p, .legal p + ul { margin-top: 12px; }
+.legal strong { color: var(--text); font-weight: 600; }
+.legal a, .form-small a { color: var(--amber); text-underline-offset: 4px; }
+.legal-key { padding: 28px 32px 22px; background: var(--surface); border-radius: 14px; }
+.legal-key h2 { margin-top: 0; }
+.legal-key li { color: var(--text); }
+
 /* CONTACT */
 .contact { padding: 120px 40px; background: var(--surface); }
 .contact-grid {
@@ -509,6 +523,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
   .service-photo img { aspect-ratio: 1; }
   .workshop, .cta { padding: 72px 20px; }
   .points { padding: 0 20px; }
+  .legal { padding: 8px 20px 72px; }
+  .legal-key { padding: 24px 20px 16px; }
+  .footer nav { justify-content: center; }
   .points-grid { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
   .intro { padding: 72px 20px 0; }
   .intro-grid { grid-template-columns: 1fr; gap: 40px; }
