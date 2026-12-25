@@ -92,15 +92,26 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, #1a1a1a 0%, #0c0c0c 40%, #111 100%);
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(245,166,35,.08), transparent),
+        radial-gradient(ellipse 50% 70% at 20% 80%, rgba(229,62,62,.05), transparent),
+        linear-gradient(145deg, #1a1a1a 0%, #0c0c0c 40%, #111 100%);
       background-size: cover;
       background-position: center;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(245,166,35,.03) 0px, rgba(245,166,35,.03) 1px, transparent 1px, transparent 80px),
+        repeating-linear-gradient(0deg, rgba(245,166,35,.03) 0px, rgba(245,166,35,.03) 1px, transparent 1px, transparent 80px);
     }
     .hero-bg::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, rgba(12,12,12,.4), rgba(12,12,12,.85));
+      background: linear-gradient(to right, rgba(12,12,12,.2), rgba(12,12,12,.6));
     }
 
     .hero-sparks {
@@ -666,7 +677,7 @@
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-bg" id="heroBg" style="background-image: url('assets/hero-bg.jpg');"></div>
+  <div class="hero-bg" id="heroBg"></div>
   <div class="hero-sparks" id="heroSparks"></div>
 
   <div class="hero-content">
@@ -737,7 +748,7 @@
 <section class="about" id="about">
   <div class="about-grid">
     <div class="about-img">
-      <div class="about-img-inner" id="aboutImg" style="background-image: url('assets/hero-bg.jpg');"></div>
+      <div class="about-img-inner" id="aboutImg"></div>
     </div>
     <div class="about-text">
       <p class="section-label">Despre noi</p>
