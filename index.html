@@ -51,43 +51,17 @@
 
     /* HERO */
     .hero {
-      position: relative; width: 100%; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: var(--bg);
+      position: relative; width: 100%; min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: center; overflow: hidden;
+      background: radial-gradient(ellipse at 18% 25%, #2a1f10 0%, var(--bg) 55%);
+      padding: 112px 60px 80px;
     }
-    .hero-slides {
-      position: absolute; inset: 0;
-    }
-    .hero-slide {
-      position: absolute; inset: 0;
-      background-size: cover; background-position: center;
-      opacity: 0;
-      animation: heroFade 20s infinite;
-    }
-    .hero-slide:nth-child(1) { background-image: url('assets/gallery/hero.jpg'); animation-delay: 0s; }
-    .hero-slide:nth-child(2) { background-image: url('assets/gallery/hero-2.jpg'); animation-delay: 5s; }
-    .hero-slide:nth-child(3) { background-image: url('assets/gallery/hero-3.jpg'); animation-delay: 10s; }
-    .hero-slide:nth-child(4) { background-image: url('assets/gallery/hero-4.jpg'); animation-delay: 15s; }
-    @keyframes heroFade {
-      0% { opacity: 0; }
-      5% { opacity: 1; }
-      25% { opacity: 1; }
-      30% { opacity: 0; }
-      100% { opacity: 0; }
-    }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(12,12,12,.55) 0%, rgba(12,12,12,.35) 40%, rgba(12,12,12,.65) 80%, rgba(12,12,12,1) 100%);
-      z-index: 2;
-    }
-    .hero-content {
-      position: relative; z-index: 10; text-align: center;
-      padding: 0 24px; max-width: 900px;
-    }
+    .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; }
+    .hero-content { max-width: 48%; }
     .hero-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 9vw, 7.5rem);
-      line-height: .95; color: var(--text); letter-spacing: 4px;
+      font-size: clamp(3.2rem, 7vw, 7.5rem);
+      line-height: .95; color: var(--text); letter-spacing: 3px;
     }
     .hero-line { overflow: hidden; }
     .hero-line-inner {
@@ -98,25 +72,52 @@
     @keyframes revealLine { to { transform: translateY(0); } }
     .hero-title em { font-style: normal; color: var(--amber); }
     .hero-separator {
-      display: block; width: 60px; height: 2px; background: var(--amber);
-      margin: 28px auto; opacity: 0; animation: fadeUp .6s .6s ease forwards;
+      display: block; width: 90px; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--amber), #b3541e);
+      margin: 24px 0; opacity: 0; animation: fadeUp .6s .5s ease forwards;
     }
     .hero-desc {
       color: var(--text-muted); font-size: 1.05rem; line-height: 1.7;
-      max-width: 520px; margin: 0 auto 36px;
-      opacity: 0; animation: fadeUp .6s .75s ease forwards;
+      max-width: 440px; margin: 0 0 32px;
+      opacity: 0; animation: fadeUp .6s .65s ease forwards;
     }
     .hero-buttons {
-      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp .6s .9s ease forwards;
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .6s .8s ease forwards;
     }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* HERO REEL */
+    .hero-reel {
+      position: absolute; z-index: 1; top: 72px; bottom: 0; right: 0; width: 50%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 86%, transparent 100%);
+    }
+    .reel-tilt {
+      position: absolute; top: -15%; bottom: -15%; left: 7%; right: 3%;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      transform: rotate(-6deg);
+    }
+    .reel-col { min-width: 0; }
+    .reel-track { display: flow-root; animation: reelUp 44s linear infinite; will-change: transform; }
+    .reel-col:nth-child(2) .reel-track { animation-name: reelDown; animation-duration: 52s; }
+    .reel-col:nth-child(3) .reel-track { animation-duration: 38s; }
+    /* flow-root + image margins keep -1/3 exactly on the next copy of the set, so the loop has no jump */
+    .reel-track img {
+      display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover;
+      margin-bottom: 18px; border-radius: 14px; background: var(--surface-2);
+    }
+    @keyframes reelUp { to { transform: translateY(calc(-100% / 3)); } }
+    @keyframes reelDown { from { transform: translateY(calc(-100% / 3)); } to { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
+
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
-      padding: 16px 36px; background: var(--amber); color: var(--bg);
+      padding: 16px 32px; border-radius: 10px; background: var(--amber); color: var(--bg);
       font-family: 'Inter', sans-serif; font-weight: 700; font-size: .85rem;
       text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
       transition: background .3s, box-shadow .3s;
@@ -124,7 +125,7 @@
     .btn-primary:hover { background: var(--amber-dark); box-shadow: 0 0 30px rgba(245,166,35,.3); }
     .btn-outline {
       display: inline-flex; align-items: center; gap: 10px;
-      padding: 16px 36px; background: transparent; color: var(--text);
+      padding: 16px 32px; border-radius: 10px; background: transparent; color: var(--text);
       font-family: 'Inter', sans-serif; font-weight: 600; font-size: .85rem;
       text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
       border: 1px solid var(--text-muted); transition: border-color .3s, color .3s;
@@ -297,6 +298,14 @@
     .footer-social a:hover { border-color: var(--amber); color: var(--amber); }
 
     /* RESPONSIVE */
+    @media (max-width: 768px), (max-width: 1024px) and (orientation: portrait) {
+      .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: 108px 20px 0; }
+      .hero-content { max-width: none; }
+      .hero-title { font-size: clamp(3.2rem, 17vw, 5rem); }
+      .hero-reel { position: relative; top: auto; width: auto; height: 440px; margin: 36px -20px 0; }
+      .reel-tilt { left: -4%; right: -4%; gap: 12px; }
+      .reel-track img { margin-bottom: 12px; border-radius: 10px; }
+    }
     @media (max-width: 768px) {
       .nav { padding: 0 20px; }
       .nav-logo img { height: 40px; }
@@ -308,8 +317,6 @@
         border-bottom: 1px solid var(--border);
       }
       .nav-toggle { display: block; }
-      .hero { min-height: 90vh; }
-      .hero-content { padding: 0 16px; }
       .stats { padding: 36px 20px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
       .services { padding: 80px 20px; }
@@ -339,13 +346,7 @@
 </nav>
 
 <section class="hero" id="hero">
-  <div class="hero-slides">
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
-    <div class="hero-slide"></div>
-  </div>
-  <div class="hero-overlay"></div>
+  <div class="hero-inner">
   <div class="hero-content">
     <h1 class="hero-title">
       <span class="hero-line"><span class="hero-line-inner">CRAFTED WITH</span></span>
@@ -356,6 +357,53 @@
     <div class="hero-buttons">
       <a href="#contact" class="btn-primary">Get a Free Quote</a>
       <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+  </div>
+  <div class="hero-reel">
+    <div class="reel-tilt">
+      <div class="reel-col"><div class="reel-track">
+        <img src="assets/gallery/reel/work-050.jpg" width="520" height="650" alt="Ornate arched driveway gates with composite panels">
+        <img src="assets/gallery/reel/work-008.jpg" width="520" height="650" alt="Composite garden gate with laser-cut top panel">
+        <img src="assets/gallery/reel/work-059.jpg" width="520" height="650" alt="Wrought iron railings on front steps">
+        <img src="assets/gallery/reel/work-100.jpg" width="520" height="650" alt="Curved wrought iron driveway gates">
+        <img src="assets/gallery/reel/work-050.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-008.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-059.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-100.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-050.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-008.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-059.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-100.jpg" width="520" height="650" alt="" aria-hidden="true">
+      </div></div>
+      <div class="reel-col"><div class="reel-track">
+        <img src="assets/gallery/reel/work-026.jpg" width="520" height="650" alt="Arched entrance gates with decorative centrepiece">
+        <img src="assets/gallery/reel/work-054.jpg" width="520" height="650" alt="Composite side gate with scrollwork">
+        <img src="assets/gallery/reel/work-072.jpg" width="520" height="650" alt="Steel beam fabrication in the workshop">
+        <img src="assets/gallery/reel/work-101.jpg" width="520" height="650" alt="Double entrance gates on a cobbled drive">
+        <img src="assets/gallery/reel/work-026.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-054.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-072.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-101.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-026.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-054.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-072.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-101.jpg" width="520" height="650" alt="" aria-hidden="true">
+      </div></div>
+      <div class="reel-col"><div class="reel-track">
+        <img src="assets/gallery/reel/work-086.jpg" width="520" height="650" alt="Wrought iron garden gate">
+        <img src="assets/gallery/reel/work-042.jpg" width="520" height="650" alt="Bespoke arched driveway gates">
+        <img src="assets/gallery/reel/work-073.jpg" width="520" height="650" alt="Metal handrails and balustrade on brick steps">
+        <img src="assets/gallery/reel/work-057.jpg" width="520" height="650" alt="Timber-effect composite driveway gates">
+        <img src="assets/gallery/reel/work-086.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-042.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-073.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-057.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-086.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-042.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-073.jpg" width="520" height="650" alt="" aria-hidden="true">
+        <img src="assets/gallery/reel/work-057.jpg" width="520" height="650" alt="" aria-hidden="true">
+      </div></div>
     </div>
   </div>
 </section>
