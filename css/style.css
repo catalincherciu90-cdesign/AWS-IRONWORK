@@ -334,6 +334,9 @@ a.service-card { text-decoration: none; }
 .points + .cta { margin-top: 100px; }
 .points h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
 .points p { color: var(--text-muted); line-height: 1.7; }
+a[href^="tel:"] { color: var(--amber); white-space: nowrap; text-underline-offset: 4px; }
+.contact-detail a[href^="tel:"] { font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+.cta .cta-call { margin: 20px auto 0; }
 .points a, .intro-lead a { color: var(--amber); text-underline-offset: 4px; }
 
 .cta { padding: 100px 40px; text-align: center; background: var(--surface); border-top: 1px solid var(--border); }
