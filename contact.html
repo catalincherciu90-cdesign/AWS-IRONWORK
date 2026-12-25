@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Get a Free Quote | AWS IRONWORK</title>
+  <meta name="description" content="Contact AWS IRONWORK in Accrington, Lancashire about gates, railings, handrails, steel beams or mobile welding in the North West.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo"><img src="assets/logo-aws.png" width="520" height="245" alt="AWS IRONWORK home"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+<header class="page-head">
+  <h1>Get in <em>Touch</em></h1>
+  <p>Tell us what you need made, repaired or welded.</p>
+</header>
+<section class="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Build Something Together</h3>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9906;</div><div><p><strong>Based in</strong>Accrington, Lancashire</p></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#10022;</div><div><p><strong>Area covered</strong>North West England</p></div></div>
+      <!-- TODO: phone, email and opening hours, once confirmed by the client -->
+    </div>
+    <!-- TODO: connect to the client's inbox; until then the note below tells visitors nothing was sent -->
+    <form class="contact-form" id="contactForm">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="phone">Phone (optional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+      <label for="message">Your project</label>
+      <textarea id="message" name="message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p class="form-note" id="formNote" role="status" hidden>Online messages aren't switched on yet, so this was not sent. Please check back soon.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 AWS IRONWORK. Accrington, Lancashire.</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
