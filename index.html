@@ -3,351 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AWS IRONWORK — Wrought Iron & Metalwork</title>
-  <meta name="description" content="Bespoke wrought iron gates, railings, handrails and steel fabrication. 20+ years of expertise serving the North West from Accrington, Lancashire.">
+  <title>AWS IRONWORK — Wrought Iron &amp; Metalwork in the North West</title>
+  <meta name="description" content="Bespoke wrought iron gates, railings, handrails and steel fabrication. 20+ years in business, serving the North West from Accrington, Lancashire.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0c0c0c;
-      --surface: #161616;
-      --surface-2: #1e1e1e;
-      --border: #2a2a2a;
-      --amber: #f5a623;
-      --amber-dark: #d48b1a;
-      --text: #f0f0f0;
-      --text-muted: #888;
-      --text-dim: #555;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 40px; }
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV */
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px; height: 100px;
-      background: rgba(12,12,12,.85); backdrop-filter: blur(20px);
-      border-bottom: 1px solid transparent;
-      transition: border-color .3s, background .3s;
-    }
-    .nav.scrolled { border-bottom-color: var(--border); background: rgba(12,12,12,.95); }
-    .nav-logo { display: flex; align-items: center; text-decoration: none; }
-    .nav-logo img { height: 80px; width: auto; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color: var(--text-muted); text-decoration: none; font-weight: 500;
-      font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; transition: color .3s;
-    }
-    .nav-links a:hover { color: var(--amber); }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
-    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: .3s; }
-
-    /* HERO */
-    .hero {
-      position: relative; width: 100%; min-height: 100vh; min-height: 100svh;
-      display: flex; align-items: center; overflow: hidden;
-      background: radial-gradient(ellipse at 18% 25%, #2a1f10 0%, var(--bg) 55%);
-      padding: 140px 60px 80px;
-    }
-    .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; }
-    .hero-content { max-width: 48%; }
-    .hero-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.2rem, 7vw, 7.5rem);
-      line-height: .95; color: var(--text); letter-spacing: 3px;
-    }
-    .hero-line { overflow: hidden; }
-    .hero-line-inner {
-      display: block; transform: translateY(110%);
-      animation: revealLine .8s cubic-bezier(.22,1,.36,1) forwards;
-    }
-    .hero-line:nth-child(2) .hero-line-inner { animation-delay: .15s; }
-    @keyframes revealLine { to { transform: translateY(0); } }
-    .hero-title em { font-style: normal; color: var(--amber); }
-    .hero-separator {
-      display: block; width: 90px; height: 3px; border-radius: 3px;
-      background: linear-gradient(90deg, var(--amber), #b3541e);
-      margin: 24px 0; opacity: 0; animation: fadeUp .6s .5s ease forwards;
-    }
-    .hero-desc {
-      color: var(--text-muted); font-size: 1.05rem; line-height: 1.7;
-      max-width: 440px; margin: 0 0 32px;
-      opacity: 0; animation: fadeUp .6s .65s ease forwards;
-    }
-    .hero-buttons {
-      display: flex; gap: 14px; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp .6s .8s ease forwards;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* HERO REEL */
-    .hero-reel {
-      position: absolute; z-index: 1; top: 100px; bottom: 0; right: 0; width: 50%;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 86%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 86%, transparent 100%);
-    }
-    .reel-tilt {
-      position: absolute; top: -15%; bottom: -15%; left: 7%; right: 3%;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-      transform: rotate(-6deg);
-    }
-    .reel-col { min-width: 0; }
-    .reel-track { display: flow-root; animation: reelUp 44s linear infinite; will-change: transform; }
-    .reel-col:nth-child(2) .reel-track { animation-name: reelDown; animation-duration: 52s; }
-    .reel-col:nth-child(3) .reel-track { animation-duration: 38s; }
-    /* flow-root + image margins keep -1/3 exactly on the next copy of the set, so the loop has no jump */
-    .reel-track img {
-      display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover;
-      margin-bottom: 18px; border-radius: 14px; background: var(--surface-2);
-    }
-    @keyframes reelUp { to { transform: translateY(calc(-100% / 3)); } }
-    @keyframes reelDown { from { transform: translateY(calc(-100% / 3)); } to { transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 16px 32px; border-radius: 10px; background: var(--amber); color: var(--bg);
-      font-family: 'Inter', sans-serif; font-weight: 700; font-size: .85rem;
-      text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
-      transition: background .3s, box-shadow .3s;
-    }
-    .btn-primary:hover { background: var(--amber-dark); box-shadow: 0 0 30px rgba(245,166,35,.3); }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 16px 32px; border-radius: 10px; background: transparent; color: var(--text);
-      font-family: 'Inter', sans-serif; font-weight: 600; font-size: .85rem;
-      text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
-      border: 1px solid var(--text-muted); transition: border-color .3s, color .3s;
-    }
-    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
-
-    /* STATS */
-    .stats {
-      position: relative; z-index: 10; padding: 50px 40px;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-    }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
-      max-width: 1000px; margin: 0 auto; text-align: center;
-    }
-    .stat-item { opacity: 0; animation: fadeUp .5s ease forwards; }
-    .stat-item:nth-child(1) { animation-delay: .1s; }
-    .stat-item:nth-child(2) { animation-delay: .2s; }
-    .stat-item:nth-child(3) { animation-delay: .3s; }
-    .stat-item:nth-child(4) { animation-delay: .4s; }
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem;
-      color: var(--amber); line-height: 1;
-    }
-    .stat-label {
-      font-size: .75rem; color: var(--text-muted);
-      text-transform: uppercase; letter-spacing: 2px; margin-top: 6px;
-    }
-
-    /* SECTION SHARED */
-    .section-header { text-align: center; margin-bottom: 64px; }
-    .section-label {
-      font-size: .7rem; font-weight: 600; letter-spacing: 4px;
-      text-transform: uppercase; color: var(--amber); margin-bottom: 12px;
-    }
-    .section-header h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem); color: var(--text); letter-spacing: 2px;
-    }
-    .section-header p {
-      color: var(--text-muted); max-width: 500px; margin: 12px auto 0;
-      font-size: .9rem; line-height: 1.6;
-    }
-
-    /* SERVICES */
-    .services { padding: 120px 40px; background: var(--bg); }
-    .services-grid {
-      display: grid; grid-template-columns: 1fr;
-      gap: 2px; max-width: 1100px; margin: 0 auto;
-    }
-    .service-card {
-      display: grid; grid-template-columns: 64px minmax(220px, 320px) 1fr;
-      column-gap: 32px; align-items: center;
-      background: var(--surface); padding: 36px 40px;
-      border-left: 2px solid transparent; transition: background .3s;
-    }
-    .service-card:hover { background: var(--surface-2); border-left-color: var(--amber); }
-    .service-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
-      color: var(--text-dim); line-height: 1; transition: color .3s;
-    }
-    .service-card:hover .service-num { color: var(--amber); }
-    .service-card h3 {
-      font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
-      color: var(--text); letter-spacing: 2px;
-    }
-    .service-card p { color: var(--text-muted); font-size: .88rem; line-height: 1.7; }
-
-    /* ABOUT */
-    .about { padding: 120px 40px; background: var(--surface); }
-    .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-      max-width: 1100px; margin: 0 auto; align-items: center;
-    }
-    .about-img { aspect-ratio: 4/5; position: relative; overflow: hidden; }
-    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-img::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 30%;
-      background: linear-gradient(to top, var(--surface), transparent); pointer-events: none;
-    }
-    .about-text .section-label { text-align: left; }
-    .about-text h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--text);
-      letter-spacing: 2px; margin-bottom: 20px; line-height: 1.1;
-    }
-    .about-text h2 span { color: var(--amber); }
-    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; font-size: .92rem; }
-    .about-line { width: 50px; height: 2px; background: var(--amber); margin-top: 24px; }
-
-    /* GALLERY */
-    .gallery { padding: 120px 40px; background: var(--bg); }
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto auto; gap: 4px;
-      max-width: 1100px; margin: 0 auto;
-    }
-    .gallery-item { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 4/3; }
-    .gallery-item:first-child { grid-row: span 2; aspect-ratio: auto; }
-    .gallery-item img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform .6s ease;
-    }
-    .gallery-item:hover img { transform: scale(1.08); }
-    .gallery-item-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(12,12,12,.9) 0%, transparent 60%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 24px; opacity: 0; transition: opacity .3s;
-    }
-    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-    .gallery-item-overlay span {
-      font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
-      color: var(--text); letter-spacing: 2px;
-    }
-    .gallery-item-overlay small {
-      color: var(--amber); font-size: .7rem; letter-spacing: 2px;
-      text-transform: uppercase; margin-top: 4px;
-    }
-
-    /* CONTACT */
-    .contact { padding: 120px 40px; background: var(--surface); }
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-      max-width: 1000px; margin: 0 auto;
-    }
-    .contact-info .section-label { text-align: left; }
-    .contact-info h3 {
-      font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
-      color: var(--text); letter-spacing: 2px; margin-bottom: 24px;
-    }
-    .contact-detail { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
-    .contact-detail-icon {
-      width: 36px; height: 36px; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; color: var(--amber); font-size: .9rem;
-    }
-    .contact-detail p { color: var(--text-muted); font-size: .88rem; line-height: 1.6; }
-    .contact-detail strong {
-      color: var(--text); font-weight: 600; display: block; margin-bottom: 2px;
-      font-size: .78rem; letter-spacing: 1px; text-transform: uppercase;
-    }
-    .contact-form input, .contact-form textarea {
-      width: 100%; padding: 14px 16px; margin-bottom: 12px;
-      border: 1px solid var(--border); font-family: 'Inter', sans-serif;
-      font-size: .88rem; color: var(--text); background: var(--bg); transition: border-color .3s;
-    }
-    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--amber); }
-    .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--text-dim); }
-    .contact-form textarea { height: 130px; resize: vertical; }
-    .contact-form button {
-      padding: 16px 40px; background: var(--amber); color: var(--bg); border: none;
-      font-family: 'Inter', sans-serif; font-weight: 700; font-size: .85rem;
-      text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
-      transition: background .3s, box-shadow .3s; width: 100%;
-    }
-    .contact-form button:hover { background: var(--amber-dark); box-shadow: 0 0 20px rgba(245,166,35,.2); }
-
-    /* FOOTER */
-    .footer {
-      background: var(--bg); border-top: 1px solid var(--border); padding: 40px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .footer p { color: var(--text-dim); font-size: .8rem; }
-    .footer a { color: var(--amber); text-decoration: none; }
-    .footer-social { display: flex; gap: 16px; }
-    .footer-social a {
-      width: 36px; height: 36px; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted); font-size: .85rem; transition: border-color .3s, color .3s;
-    }
-    .footer-social a:hover { border-color: var(--amber); color: var(--amber); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px), (max-width: 1024px) and (orientation: portrait) {
-      .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: 116px 20px 0; }
-      .hero-content { max-width: none; }
-      .hero-title { font-size: clamp(3.2rem, 17vw, 5rem); }
-      .hero-reel { position: relative; top: auto; width: auto; height: 440px; margin: 36px -20px 0; }
-      .reel-tilt { left: -4%; right: -4%; gap: 12px; }
-      .reel-track img { margin-bottom: 12px; border-radius: 10px; }
-    }
-    @media (max-width: 768px) {
-      .nav { padding: 0 20px; height: 84px; }
-      .nav-logo img { height: 62px; }
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex; flex-direction: column; position: absolute;
-        top: 84px; left: 0; right: 0; background: rgba(12,12,12,.98);
-        backdrop-filter: blur(20px); padding: 24px; gap: 16px;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-toggle { display: block; }
-      .stats { padding: 36px 20px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-      .services { padding: 80px 20px; }
-      .service-card { grid-template-columns: 1fr; row-gap: 12px; padding: 32px 24px; }
-      .about { padding: 80px 20px; }
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .about-img { aspect-ratio: auto; height: 360px; }
-      .gallery { padding: 80px 20px; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item:first-child { grid-row: span 1; }
-      .contact { padding: 80px 20px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .footer { flex-direction: column; gap: 20px; text-align: center; padding: 30px 20px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <nav class="nav" id="nav">
-  <a href="#" class="nav-logo"><img src="assets/logo-aws.png" width="520" height="245" alt="AWS IRONWORK"></a>
+  <a href="index.html" class="nav-logo"><img src="assets/logo-aws.png" width="520" height="245" alt="AWS IRONWORK home"></a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </nav>
 
+<main>
 <section class="hero" id="hero">
   <div class="hero-inner">
   <div class="hero-content">
@@ -358,8 +35,8 @@
     <span class="hero-separator"></span>
     <p class="hero-desc">Bespoke wrought iron gates, railings, handrails and steel fabrication — built with 20+ years of expertise across the North West.</p>
     <div class="hero-buttons">
-      <a href="#contact" class="btn-primary">Get a Free Quote</a>
-      <a href="#gallery" class="btn-outline">View Our Work</a>
+      <a href="contact.html" class="btn-primary">Get a Free Quote</a>
+      <a href="gallery.html" class="btn-outline">View Our Work</a>
     </div>
   </div>
   </div>
@@ -413,121 +90,58 @@
 
 <section class="stats">
   <div class="stats-grid">
-    <div class="stat-item"><div class="stat-num" data-target="20">20+</div><div class="stat-label">Years Experience</div></div>
-    <div class="stat-item"><div class="stat-num" data-target="500">500+</div><div class="stat-label">Projects Completed</div></div>
-    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Bespoke Designs</div></div>
+    <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Years in Business</div></div>
+    <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Ironwork Services</div></div>
     <div class="stat-item"><div class="stat-num">NW</div><div class="stat-label">North West Coverage</div></div>
   </div>
 </section>
 
-<section class="services" id="services">
+<section class="services">
   <div class="section-header">
     <p class="section-label">What We Do</p>
     <h2>Our Services</h2>
     <p>Quality ironwork and steel fabrication across the North West.</p>
   </div>
   <div class="services-grid">
-    <div class="service-card"><div class="service-num">01</div><h3>Wrought Iron Gates</h3><p>Bespoke wrought iron gates, composite gates and metal backyard gates — designed and built to last, with traditional craftsmanship and modern finishes.</p></div>
-    <div class="service-card"><div class="service-num">02</div><h3>Railings & Handrails</h3><p>Custom railings and handrails for residential and commercial properties. Safety and style combined, fitted to your exact specifications.</p></div>
-    <div class="service-card"><div class="service-num">03</div><h3>Steel Beams & Fabrication</h3><p>Structural steel beams, RSJs and custom steel fabrication for construction projects. Cut, welded and delivered ready to install.</p></div>
-    <div class="service-card"><div class="service-num">04</div><h3>Mobile Welding</h3><p>On-site welding and repair service across Lancashire and the North West. We come to you — fast, reliable and fully equipped.</p></div>
+    <a class="service-card" href="services.html#gates"><div class="service-num">01</div><h3>Wrought Iron Gates</h3><p>Bespoke wrought iron gates, composite gates and metal backyard gates — designed and built to last, with traditional craftsmanship and modern finishes.</p></a>
+    <a class="service-card" href="services.html#railings"><div class="service-num">02</div><h3>Railings &amp; Handrails</h3><p>Custom railings and handrails for residential and commercial properties. Safety and style combined, fitted to your exact specifications.</p></a>
+    <a class="service-card" href="services.html#steel"><div class="service-num">03</div><h3>Steel Beams &amp; Fabrication</h3><p>Structural steel beams, RSJs and custom steel fabrication for construction projects. Cut, welded and delivered ready to install.</p></a>
+    <a class="service-card" href="services.html#welding"><div class="service-num">04</div><h3>Mobile Welding</h3><p>On-site welding and repair service across Lancashire and the North West. We come to you — fast, reliable and fully equipped.</p></a>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="about-grid">
-    <div class="about-img"><img src="assets/gallery/about-workshop.jpg" width="1000" height="1250" alt="Steel beam being fabricated in the AWS IRONWORK workshop" loading="lazy"></div>
-    <div class="about-text">
-      <p class="section-label">About Us</p>
-      <h2>20+ Years of <span>Craftsmanship</span></h2>
-      <p>Based in Accrington, Lancashire, AWS IRONWORK has been delivering quality wrought iron and metalwork across the North West for over two decades.</p>
-      <p>From ornamental gates and railings to structural steel beams and on-site welding — every job gets the same attention to detail, built to stand the test of time.</p>
-      <div class="about-line"></div>
-    </div>
-  </div>
-</section>
-
-<section class="gallery" id="gallery">
+<section class="gallery">
   <div class="section-header">
     <p class="section-label">Portfolio</p>
     <h2>Our Work</h2>
-    <p>Recent projects from across the North West.</p>
   </div>
-  <div class="gallery-grid">
-    <div class="gallery-item"><img src="assets/gallery/gallery-1.jpg" alt="Wrought Iron Gates" loading="lazy"><div class="gallery-item-overlay"><span>Wrought Iron Gates</span><small>Residential</small></div></div>
-    <div class="gallery-item"><img src="assets/gallery/gallery-2.jpg" alt="Composite Gates" loading="lazy"><div class="gallery-item-overlay"><span>Composite Gates</span><small>Modern Design</small></div></div>
-    <div class="gallery-item"><img src="assets/gallery/gallery-3.jpg" alt="Railings" loading="lazy"><div class="gallery-item-overlay"><span>Railings</span><small>Driveways & Boundaries</small></div></div>
-    <div class="gallery-item"><img src="assets/gallery/gallery-4.jpg" alt="Handrails" loading="lazy"><div class="gallery-item-overlay"><span>Handrails</span><small>Safety & Style</small></div></div>
-    <div class="gallery-item"><img src="assets/gallery/gallery-5.jpg" alt="Steel Beams" loading="lazy"><div class="gallery-item-overlay"><span>Steel Beams</span><small>Structural</small></div></div>
-    <div class="gallery-item"><img src="assets/gallery/gallery-6.jpg" alt="Metal Gates" loading="lazy"><div class="gallery-item-overlay"><span>Metal Gates</span><small>On-site Welding</small></div></div>
+  <div class="gallery-grid four">
+    <a class="gallery-item" href="gallery.html#wrought-iron"><img src="assets/work/024.jpg" width="600" height="800" alt="Black wrought iron double gates with gold finials on a country drive" loading="lazy"><span class="gallery-caption">Wrought Iron Gates</span></a>
+    <a class="gallery-item" href="gallery.html#composite"><img src="assets/work/083.jpg" width="600" height="800" alt="Composite garden gate between stone pillars" loading="lazy"><span class="gallery-caption">Composite Gates</span></a>
+    <a class="gallery-item" href="gallery.html#railings"><img src="assets/work/065.jpg" width="600" height="800" alt="Decorative iron railings around raised steps" loading="lazy"><span class="gallery-caption">Railings &amp; Handrails</span></a>
+    <a class="gallery-item" href="gallery.html#steel"><img src="assets/work/004.jpg" width="600" height="800" alt="Primed steel beams ready for delivery" loading="lazy"><span class="gallery-caption">Steelwork</span></a>
   </div>
+  <div class="more"><a href="gallery.html" class="btn-outline">See the Full Gallery</a></div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p class="section-label">Contact</p>
-      <h3>Let's Build Something Together</h3>
-      <div class="contact-detail"><div class="contact-detail-icon">&#9906;</div><div><p><strong>Location</strong>Accrington, Lancashire</p></div></div>
-      <div class="contact-detail"><div class="contact-detail-icon">&#127758;</div><div><p><strong>Coverage</strong>North West England</p></div></div>
-      <div class="contact-detail"><div class="contact-detail-icon">&#9742;</div><div><p><strong>Phone</strong>Contact us for details</p></div></div>
-      <div class="contact-detail"><div class="contact-detail-icon">&#9201;</div><div><p><strong>Hours</strong>Mon – Fri, 08:00 – 17:00</p></div></div>
-    </div>
-    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! We will get back to you shortly.');">
-      <input type="text" placeholder="Your name" required>
-      <input type="email" placeholder="Email" required>
-      <input type="tel" placeholder="Phone">
-      <textarea placeholder="Describe your project..."></textarea>
-      <button type="submit">Send Message</button>
-    </form>
-  </div>
+<section class="cta">
+  <h2>Got a project in mind?</h2>
+  <p>Tell us what you need and where you are. We cover the whole of the North West.</p>
+  <a href="contact.html" class="btn-primary">Get a Free Quote</a>
 </section>
+</main>
 
 <footer class="footer">
-  <p>&copy; 2026 <a href="#">AWS IRONWORK</a>. All rights reserved.</p>
-  <div class="footer-social">
-    <a href="#" aria-label="Facebook">f</a>
-    <a href="#" aria-label="Instagram">ig</a>
-    <a href="#" aria-label="WhatsApp">wa</a>
-  </div>
+  <p>&copy; 2026 AWS IRONWORK. Accrington, Lancashire.</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </footer>
 
-<script>
-  window.addEventListener('scroll', function() {
-    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
-  });
-  document.getElementById('navToggle').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
-    a.addEventListener('click', function(e) {
-      e.preventDefault();
-      var t = document.querySelector(a.getAttribute('href'));
-      if (t) t.scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('navLinks').classList.remove('open');
-    });
-  });
-  (function() {
-    var observed = false;
-    var observer = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting && !observed) {
-        observed = true;
-        document.querySelectorAll('.stat-num[data-target]').forEach(function(el) {
-          var target = parseInt(el.dataset.target);
-          var current = 0;
-          var step = Math.ceil(target / 40);
-          var timer = setInterval(function() {
-            current += step;
-            if (current >= target) { current = target; clearInterval(timer); }
-            el.textContent = current + '+';
-          }, 30);
-        });
-      }
-    }, { threshold: 0.5 });
-    var s = document.querySelector('.stats');
-    if (s) observer.observe(s);
-  })();
-</script>
-
+<script src="js/main.js"></script>
 </body>
 </html>
