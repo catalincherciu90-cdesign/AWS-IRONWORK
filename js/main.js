@@ -3,9 +3,20 @@ const links = document.getElementById('navLinks');
 const toggle = document.getElementById('navToggle');
 
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
-toggle.addEventListener('click', () => {
-  toggle.setAttribute('aria-expanded', links.classList.toggle('open'));
+
+const setMenu = (open) => {
+  links.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  document.body.classList.toggle('menu-open', open);
+  document.querySelector('main').inert = open;
+  document.querySelector('.footer').inert = open;
+};
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
+matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+addEventListener('pageshow', () => setMenu(false));
 
 const box = document.getElementById('lightbox');
 if (box) {
