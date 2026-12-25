@@ -55,15 +55,30 @@
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; background: var(--bg);
     }
-    .hero-bg {
+    .hero-slides {
       position: absolute; inset: 0;
-      background-image: url('assets/gallery/hero.jpg');
-      background-size: cover; background-position: center;
-      filter: brightness(.25) saturate(.7);
     }
-    .hero-bg::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(12,12,12,.4) 0%, rgba(12,12,12,.2) 40%, rgba(12,12,12,.6) 80%, rgba(12,12,12,1) 100%);
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0;
+      animation: heroFade 20s infinite;
+    }
+    .hero-slide:nth-child(1) { background-image: url('assets/gallery/hero.jpg'); animation-delay: 0s; }
+    .hero-slide:nth-child(2) { background-image: url('assets/gallery/hero-2.jpg'); animation-delay: 5s; }
+    .hero-slide:nth-child(3) { background-image: url('assets/gallery/hero-3.jpg'); animation-delay: 10s; }
+    .hero-slide:nth-child(4) { background-image: url('assets/gallery/hero-4.jpg'); animation-delay: 15s; }
+    @keyframes heroFade {
+      0% { opacity: 0; }
+      5% { opacity: 1; }
+      25% { opacity: 1; }
+      30% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(12,12,12,.55) 0%, rgba(12,12,12,.35) 40%, rgba(12,12,12,.65) 80%, rgba(12,12,12,1) 100%);
+      z-index: 2;
     }
     .hero-content {
       position: relative; z-index: 10; text-align: center;
@@ -324,7 +339,13 @@
 </nav>
 
 <section class="hero" id="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-slides">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+  </div>
+  <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1 class="hero-title">
       <span class="hero-line"><span class="hero-line-inner">CRAFTED WITH</span></span>
