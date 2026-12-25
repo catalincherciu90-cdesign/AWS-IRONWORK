@@ -16,7 +16,8 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
 matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
-addEventListener('pageshow', () => setMenu(false));
+// persisted = restored by the Back button; plain pageshow also fires when slow images finish loading
+addEventListener('pageshow', (e) => { if (e.persisted) setMenu(false); });
 
 const box = document.getElementById('lightbox');
 if (box) {

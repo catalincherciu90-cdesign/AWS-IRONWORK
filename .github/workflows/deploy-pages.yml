@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Version CSS and JS so browsers never reuse an old copy
+        run: sed -i -e "s#css/style.css\"#css/style.css?v=${GITHUB_SHA::8}\"#" -e "s#js/main.js\"#js/main.js?v=${GITHUB_SHA::8}\"#" *.html
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
