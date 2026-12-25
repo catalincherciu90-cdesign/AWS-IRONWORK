@@ -45,10 +45,55 @@ if (box) {
   });
 }
 
-const form = document.getElementById('contactForm');
+const form = document.getElementById('quoteForm');
 if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('formNote').hidden = false;
+  const MAX_PHOTOS = 4;
+  const MAX_BYTES = 9.5 * 1024 * 1024; // FormSubmit rejects more than 10 MB per request
+  const picker = document.getElementById('photos');
+  const note = document.getElementById('photoNote');
+  const button = form.querySelector('button[type="submit"]');
+
+  form.elements._next.value = new URL('thanks.html', location.href).href;
+
+  const shrink = async (file) => {
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.8));
+      return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+    } catch {
+      return file; // formats the browser can't decode, such as HEIC, go as they are
+    }
+  };
+
+  picker.addEventListener('change', async () => {
+    form.querySelectorAll('.photo-field').forEach((el) => el.remove());
+    const chosen = [...picker.files];
+    if (!chosen.length) { note.textContent = ''; return; }
+    button.disabled = true;
+    note.textContent = 'Preparing photos…';
+    const photos = await Promise.all(chosen.slice(0, MAX_PHOTOS).map(shrink));
+    button.disabled = false;
+    if (photos.reduce((sum, f) => sum + f.size, 0) > MAX_BYTES) {
+      picker.value = '';
+      note.textContent = 'Those photos are too large to send. Please choose fewer.';
+      return;
+    }
+    photos.forEach((photo, i) => {
+      const field = document.createElement('input');
+      const data = new DataTransfer();
+      data.items.add(photo);
+      Object.assign(field, { type: 'file', name: `attachment${i || ''}`, className: 'photo-field', hidden: true, files: data.files });
+      form.append(field);
+    });
+    note.textContent = `${photos.length} photo${photos.length > 1 ? 's' : ''} ready to send.` + (chosen.length > MAX_PHOTOS ? ` Only the first ${MAX_PHOTOS} are included.` : '');
+  });
+
+  form.addEventListener('submit', () => {
+    form.elements._subject.value = `Quote request: ${form.elements.Service.value}, ${form.elements['Town or postcode'].value}`;
   });
 }
