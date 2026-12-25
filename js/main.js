@@ -66,6 +66,7 @@ if (form) {
   const button = form.querySelector('button[type="submit"]');
 
   form.elements._next.value = new URL('thanks.html', location.href).href;
+  form.elements['Town or postcode'].value = new URLSearchParams(location.search).get('place') || '';
 
   const shrink = async (file) => {
     try {
