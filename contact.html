@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Get a Free Quote | AWS IRONWORK</title>
-  <meta name="description" content="Contact AWS IRONWORK in Accrington, Lancashire about gates, railings, handrails, steel beams or mobile welding in the North West.">
+  <title>Get a Free Quote | AWS IRONWORK</title>
+  <meta name="description" content="Request a free quote online for gates, railings, handrails, steel beams or mobile welding in the North West. Send sizes and photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,29 +30,66 @@
 
 <main>
 <header class="page-head">
-  <h1>Get in <em>Touch</em></h1>
-  <p>Tell us what you need made, repaired or welded.</p>
+  <h1>Get a <em>Free Quote</em></h1>
+  <p>Tell us what you need and add a few photos. We'll get back to you with a price.</p>
 </header>
 <section class="contact">
   <div class="contact-grid">
     <div class="contact-info">
-      <h3>Let's Build Something Together</h3>
+      <h3>For a quicker quote</h3>
+      <ul class="quote-tips">
+        <li><strong>Rough sizes</strong>Width and height of the opening, or the length you need.</li>
+        <li><strong>A few photos</strong>Show the whole area, plus the walls or posts we'd fix to.</li>
+        <li><strong>Where it is</strong>Your town or postcode.</li>
+      </ul>
       <div class="contact-detail"><div class="contact-detail-icon">&#9906;</div><div><p><strong>Based in</strong>Accrington, Lancashire</p></div></div>
       <div class="contact-detail"><div class="contact-detail-icon">&#10022;</div><div><p><strong>Area covered</strong>North West England</p></div></div>
-      <!-- TODO: phone, email and opening hours, once confirmed by the client -->
     </div>
-    <!-- TODO: connect to the client's inbox; until then the note below tells visitors nothing was sent -->
-    <form class="contact-form" id="contactForm">
-      <label for="name">Your name</label>
-      <input id="name" name="name" type="text" autocomplete="name" required>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="phone">Phone (optional)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel">
-      <label for="message">Your project</label>
-      <textarea id="message" name="message" required></textarea>
-      <button type="submit">Send Message</button>
-      <p class="form-note" id="formNote" role="status" hidden>Online messages aren't switched on yet, so this was not sent. Please check back soon.</p>
+    <form class="contact-form" id="quoteForm" action="https://formsubmit.co/aws.ironwork@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New quote request from the website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://catalincherciu90-cdesign.github.io/AWS-IRONWORK/thanks.html">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label for="service">What do you need?</label>
+      <select id="service" name="Service" required>
+        <option value="">Choose a service</option>
+        <option>Wrought iron gates</option>
+        <option>Composite gates</option>
+        <option>Metal backyard gate</option>
+        <option>Railings</option>
+        <option>Handrails</option>
+        <option>Steel beams</option>
+        <option>Mobile welding</option>
+        <option>Something else</option>
+      </select>
+      <label for="details">Tell us about the job</label>
+      <textarea id="details" name="Details" required></textarea>
+      <label for="sizes">Rough sizes (optional)</label>
+      <input id="sizes" name="Sizes" type="text" placeholder="e.g. 3m wide, 1.8m high">
+      <label for="photos">Photos (optional, up to 4)</label>
+      <input id="photos" type="file" accept="image/*" multiple aria-describedby="photoNote">
+      <p class="photo-note" id="photoNote" role="status"></p>
+      <div class="field-pair">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="place">Town or postcode</label>
+          <input id="place" name="Town or postcode" type="text" autocomplete="postal-code" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="Phone" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <button type="submit">Request My Quote</button>
+      <p class="form-small">Your details and photos are emailed to AWS IRONWORK through FormSubmit so we can reply with a quote.</p>
     </form>
   </div>
 </section>
