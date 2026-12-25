@@ -286,6 +286,33 @@ a.service-card { text-decoration: none; }
 .service-block ul { list-style: none; margin-bottom: 30px; }
 .service-block li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .95rem; }
 
+.service-block li { color: var(--text-muted); line-height: 1.6; }
+.service-block li strong { display: block; color: var(--text); font-size: 1rem; }
+.block-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 28px; }
+.jump a, .text-link, .intro-needs a, .about-text a, .faq a { color: var(--amber); text-underline-offset: 4px; }
+
+.intro { padding: 110px 40px 0; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; max-width: 1100px; margin: 0 auto; }
+.intro h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: 2px; margin-bottom: 24px; }
+.intro h2 span { color: var(--amber); }
+.intro p { color: var(--text-muted); line-height: 1.8; }
+.intro-lead p { margin-bottom: 18px; }
+.intro-needs h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.intro-needs p { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.intro-needs p:last-child { border: 0; margin: 0; padding: 0; }
+.about-text h3 { font-size: 1.05rem; font-weight: 600; margin: 22px 0 6px; }
+
+.faq { padding: 0 40px 120px; }
+.faq .section-header { margin-bottom: 36px; }
+.faq-list { max-width: 800px; margin: 0 auto; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--amber); font-size: 1.4rem; line-height: 1; }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { color: var(--text-muted); line-height: 1.8; padding: 0 40px 24px 0; }
+
 .workshop { padding: 100px 40px; }
 
 .cta { padding: 100px 40px; text-align: center; background: var(--surface); border-top: 1px solid var(--border); }
@@ -401,6 +428,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
   .service-block:nth-child(even) .service-photo { order: 0; }
   .service-photo img { aspect-ratio: 1; }
   .workshop, .cta { padding: 72px 20px; }
+  .intro { padding: 72px 20px 0; }
+  .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+  .faq { padding: 0 20px 80px; }
   .workshop .gallery-grid { grid-template-columns: 1fr 1fr 1fr; }
   .contact { padding: 56px 20px 80px; }
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
