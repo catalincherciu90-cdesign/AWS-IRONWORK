@@ -359,6 +359,9 @@ a[href^="tel:"] { color: var(--amber); white-space: nowrap; text-underline-offse
 .contact-form input[type="file"] { padding: 10px; color: var(--text-muted); }
 .contact-form ::file-selector-button { margin-right: 12px; padding: 10px 16px; border: 0; border-radius: 6px; background: var(--border); color: var(--text); font: 600 .85rem 'Barlow', sans-serif; cursor: pointer; }
 .field-pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.contact-form .human { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-size: 1rem; cursor: pointer; }
+.contact-form .human:hover, .contact-form .human:focus-within { border-color: var(--amber); }
+.contact-form .human input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--amber); cursor: pointer; }
 .photo-note { font-size: .85rem; color: var(--amber); }
 .photo-note:not(:empty) { margin: -4px 0 14px; }
 .form-small { margin-top: 14px; font-size: .8rem; line-height: 1.6; color: var(--text-muted); }
