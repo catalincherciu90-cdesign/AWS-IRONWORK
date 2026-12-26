@@ -429,6 +429,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 }
 .footer p { color: var(--text-muted); font-size: .8rem; }
 .footer a { color: var(--amber); text-decoration: none; }
+.footer .credit { margin-top: 8px; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: .8rem; }
 .footer nav a { color: var(--text-muted); }
 .footer nav a:hover { color: var(--amber); }
