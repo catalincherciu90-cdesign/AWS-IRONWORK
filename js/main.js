@@ -106,7 +106,9 @@ if (form) {
     note.textContent = `${photos.length} photo${photos.length > 1 ? 's' : ''} ready to send.` + (chosen.length > MAX_PHOTOS ? ` Only the first ${MAX_PHOTOS} are included.` : '');
   });
 
+  // The address is only added here, so bots that read the HTML find nothing to post to
   form.addEventListener('submit', () => {
+    form.action = ['https://formsubmit.co', ['aws.ironwork', 'gmail.com'].join('@')].join('/');
     form.elements._subject.value = `Quote request: ${form.elements.Service.value}, ${form.elements['Town or postcode'].value}`;
   });
 }
