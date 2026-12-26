@@ -57,6 +57,15 @@ body {
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.nav-toggle { position: relative; animation: togglePulse 2.8s ease-in-out infinite; }
+.nav-toggle::after {
+  content: ''; position: absolute; inset: 0; border: 2px solid var(--amber); border-radius: 10px;
+  opacity: 0; pointer-events: none; animation: toggleRing 2.8s ease-out infinite;
+}
+.nav-toggle[aria-expanded="true"], .nav-toggle[aria-expanded="true"]::after { animation: none; }
+@keyframes togglePulse { 0%, 30%, 100% { transform: none; } 12% { transform: scale(1.1); } }
+@keyframes toggleRing { 0%, 8% { transform: scale(.85); opacity: 0; } 14% { opacity: .75; } 45%, 100% { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nav-toggle, .nav-toggle::after { animation: none; } }
 body.menu-open { overflow: hidden; }
 body.menu-open .nav { background: #0c0c0c; }
 main, .footer { transition: opacity .5s; }
